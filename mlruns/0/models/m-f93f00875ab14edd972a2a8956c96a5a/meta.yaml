@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/LENOVO/Downloads/New%20folder%20%2818%29/mlruns/0/models/m-f93f00875ab14edd972a2a8956c96a5a/artifacts
+creation_timestamp: 1754457005061
+experiment_id: '0'
+last_updated_timestamp: 1754457036657
+model_id: m-f93f00875ab14edd972a2a8956c96a5a
+model_type: null
+name: model
+source_run_id: d5d1584e18324ca3b89dabcb0dbeadca
+status: 3
+status_message: null

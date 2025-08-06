@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Stay Solutions🏩</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #00bfff 100%); /* Dark blue and deep sky blue mixed background */
+            color: #e6e6e6; /* Light gray text for contrast */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            color: #64ffda; /* Bright teal heading */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            font-size: 32px; /* Larger font size */
+        }
+
+        form {
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white background for form */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 550px;
+            backdrop-filter: blur(10px); /* Frosted glass effect */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 18px; /* Larger font size for labels */
+            color: #a9b9d1; /* Light blue-gray for labels */
+        }
+
+        input[type="number"],
+        select {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 24px;
+            border: 1px solid #4a5d7c;
+            border-radius: 8px;
+            background-color: #2a3c5a; /* Darker input background */
+            color: #e6e6e6; /* Light text for input */
+            font-size: 16px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #64ffda; /* Bright teal submit button */
+            border: none;
+            color: #0a192f; /* Dark text for button */
+            font-size: 20px; /* Larger font size */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #4cd1c3; /* Slightly darker teal on hover */
+            color: #0a192f;
+        }
+
+        h3 {
+            margin-top: 30px;
+            color: #ffffff; /* White for prediction text */
+            text-align: center;
+            font-size: 28px; /* Larger font size for prediction */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h3 span {
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Smart Stay Solutions 🏠</h2>
+    <form method="POST" action="/predict">
+        <label>City: 🏙️</label>
+        <select name="City">
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Goa">Goa</option>
+            <option value="Delhi">Delhi</option>
+        </select>
+
+        <label>Room Type: 🛌</label>
+        <select name="RoomType">
+            <option value="Entire home/apt">Entire home/apt</option>
+            <option value="Private room">Private room</option>
+            <option value="Shared room">Shared room</option>
+        </select>
+
+        <label>Bedrooms: 🛏️</label>
+        <input type="number" name="Bedrooms" min="1" max="5" required>
+
+        <label>Bathrooms: 🛁</label>
+        <input type="number" name="Bathrooms" min="1" max="4" required>
+
+        <label>Guests Capacity: 👨‍👩‍👧‍👦</label>
+        <input type="number" name="GuestsCapacity" min="1" max="10" required>
+
+        <label>Has Wifi: 📶</label>
+        <select name="HasWifi">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label>Has AC: ❄️</label>
+        <select name="HasAC">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label>Distance from City Center (km): 📍</label>
+        <input type="number" step="0.1" name="DistanceFromCityCenter" required>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction_text %}
+        <h3><span>💰</span> {{ prediction_text }} <span>💰</span></h3>
+    {% endif %}
+</body>
+</html>
